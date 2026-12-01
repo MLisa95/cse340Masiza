@@ -152,3 +152,23 @@ in cleaning their local environment.',
  'Volunteers provide academic guidance and mentorship to school learners.',
  'Mlungisi Township', 
  '2027-02-11');
+
+-- *****************************************
+-- CREATING CATEGORIES TABLE
+-- *****************************************
+
+CREATE TABLE categories (
+	category_id SERIAL PRIMARY KEY,
+	category_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+-- *****************************************
+-- INSERTING INTO CATEGORIES TABLE
+-- *****************************************
+
+INSERT INTO categories (category_name)
+VALUES
+	('Environmental'),
+	('Educational'),
+	('Community Service'),
+	('Health and Wellness');
