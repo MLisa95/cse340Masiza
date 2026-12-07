@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+    <main>
+        <h1>
+            <%= title %>
+        </h1>
+
+        <h2>
+            <%= organizationDetails.name %>
+        </h2>
+        <p>Description: <%= organizationDetails.description %>
+        </p>
+
+        <img class="organization-logo" src="/images/<%= organizationDetails.logo_filename %>"
+            alt="<%= organizationDetails.name %> Logo">
+
+        <h3>Service Projects</h3>
+        <ul>
+            <% projects.forEach(project=> { %>
+                <li>
+                    <%= project.title %>
+                </li>
+                <% }); %>
+        </ul>
+
+        <img class="main-logo" src="/images/cse340-service-network.png" alt="CSE 340 Service Network Logo">
+
+    </main>
+
+    <%- include('partials/footer') %>

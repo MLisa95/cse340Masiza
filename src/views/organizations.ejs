@@ -6,10 +6,10 @@
         <p>Here are a few of our partner organizations</p>
         <ul>
             <% organizations.forEach(organization=> { %>
-                <li><img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo"><strong>
-                        <%= organization.project_name %>
-                    </strong>:
-                    <%= organization.email %>
+                <li><img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo"><a
+                        href="/organization/<%= organization.organization_id %>">More ➡️</a>
+                    <%= organization.project_name %>:
+                        <%= organization.email %>
                 </li>
                 <% }); %>
         </ul>
