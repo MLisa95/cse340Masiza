@@ -44,7 +44,7 @@ date DATE NOT NULL,
 
 FOREIGN KEY (organization_id)
 REFERENCES organization_projects(organization_id)
-)
+);
 
 -- *****************************************
 -- INSERTING INTO PROJECTS TABLE
@@ -172,3 +172,42 @@ VALUES
 	('Educational'),
 	('Community Service'),
 	('Health and Wellness');
+
+-- *****************************************
+-- CREATING PROJECT_CATEGORIES TABLE
+-- *****************************************
+
+CREATE TABLE project_categories (
+    project_id INT NOT NULL,
+    category_id INT NOT NULL,
+
+    PRIMARY KEY (project_id, category_id),
+
+    FOREIGN KEY (project_id)
+        REFERENCES projects(project_id),
+
+    FOREIGN KEY (category_id)
+        REFERENCES categories(category_id)
+);
+
+-- *****************************************
+-- ASSIGNING CATEGORIES TO PROJECTS
+-- *****************************************
+
+INSERT INTO project_categories (project_id, category_id)
+VALUES
+    (1, 4),  -- Community Connect: Health and Wellness
+    (2, 1),  -- Community CleanUp: Environmental
+    (3, 2),  -- Youth Empowerment Day: Educational
+    (4, 3),  -- Food for Families: Community Service
+    (5, 2),  -- School Supplies Drive: Educational
+    (6, 1),  -- Recycling for Tomorrow: Environmental
+    (7, 1),  -- Tree Planting Initiative: Environmental
+    (8, 1),  -- Protect our Wildlife: Environmental
+    (9, 3),  -- Elderly Care Visits: Community Service
+    (10, 4), -- Community Sports Day: Health and Wellness
+    (11, 2), -- Reading Opens Doors: Educational
+    (12, 2), -- Digital Skills Workshop: Educational
+    (13, 2), -- Girls in Technology: Educational
+    (14, 2), -- Career Discovery Day: Educational
+    (15, 2); -- After-School Mentorship: Educational

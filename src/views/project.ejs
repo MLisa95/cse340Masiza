@@ -4,11 +4,36 @@
             <%= title %>
         </h1>
 
-        <h2><%= projectDetails.title %></h2>
-        <p><%= projectDetails.description %></p>
-        <p>Date: <%= projectDetails.date %></p>
-        <p>Location: <%= projectDetails.location %></p>
-        
+        <h2>
+            <%= projectDetails[0].title %>
+        </h2>
+
+        <p>
+            <%= projectDetails[0].description %>
+        </p>
+
+        <p>Date: <%= projectDetails[0].date %>
+        </p>
+
+        <p>Location: <%= projectDetails[0].location %>
+        </p>
+
+        <p>Organization:
+            <a class="organization-name" href="/organization/<%= projectDetails[0].organization_id %>">
+                <%= projectDetails[0].organization_name %>
+            </a>
+        </p>
+
+        <h3>Categories:</h3>
+        <ul>
+            <% projectCategories.forEach(category=> { %>
+                <li class="category-name">
+                    <a href="/category/<%= category.category_id %>">
+                        <%= category.category_name %>
+                    </a>
+                </li>
+                <% }) %>
+        </ul>
     </main>
 
-    <!-- <%- include('partials/footer') % -->
+    <%- include('partials/footer') %>

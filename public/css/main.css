@@ -146,12 +146,12 @@ main ul {
         padding: 15px;
         box-shadow: var(--shadow);
         transition: box-shadow var(--transition-duration),
-            transform var(--transition),
+            /* transform var(--transition), */
             border-color var(--transition);
     }
 
     li:hover {
-        transform: translateY(-3px);
+        /* transform: translateY(-3px); */
         box-shadow: var(--shadow-hover);
         border: 1px solid var(--accent);
     }
@@ -166,24 +166,40 @@ main img.main-logo {
 
 }
 
+
+
+/* CARDS STYLING */
 main ul li {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 10px;
+    background: var(--surface);
+
+    a {
+        text-decoration: none;
+        color: var(--primary);
+    }
 }
 
+/* SERVICE PROJECTS */
 main ul li strong {
     color: var(--primary);
 }
 
 main ul li strong:hover {
-    background: var(--primary);
     color: var(--accent);
-    padding: 5px;
     border-radius: 6px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* CATEGORY NAME */
+body>main>ul>li.category-name {
+    background-color: var(--accent);
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    width: fit-content;
 }
 
 /* PROJECTS LAYOUT */
@@ -192,12 +208,27 @@ main ul li strong:hover {
     flex-direction: column;
     align-items: center;
     border-top: 1px solid var(--border);
+
+}
+
+.project-location,
+.project-date {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.organization-name {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1.5rem;
+    text-decoration: none;
 }
 
 footer {
     background-color: var(--primary);
-    color: var(--surface);
+    color: var(--text);
     padding: 20px;
+
 
     border-top: 3px solid var(--accent);
 }

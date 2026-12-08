@@ -1,4 +1,5 @@
-import { getProjectDetails , getUpcomingProjects } from '../models/projects.js';
+import { getProjectDetails, getUpcomingProjects } from '../models/projects.js';
+import { getCategoriesByProjectId } from '../models/categories.js';
 
 const showProjectsPage = async (req, res) => {
     // old code
@@ -16,10 +17,15 @@ const showProjectsPage = async (req, res) => {
 
 const showProjectDetails = async (req, res) => {
     const projectId = req.params.id;
-    const projectDetails = await getProjectDetails(req.params.id);
+    const projectDetails = await getProjectDetails(projectId);
+    const projectCategories = await getCategoriesByProjectId(projectId);
+
     const title = 'Project Details';
 
-    res.render('projects', { title, projectDetails });
+    // console.log('Categories:', categories);
+    // console.log('Is categories an array?', Array.isArray(categories));
+
+    res.render('project', { title, projectCategories, projectDetails });
 };
 
-export { showProjectsPage , showProjectDetails };
+export { showProjectsPage, showProjectDetails };

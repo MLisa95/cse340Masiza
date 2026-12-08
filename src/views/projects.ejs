@@ -8,8 +8,9 @@
             <% projects.forEach(project=> { %>
                 <li class="project-details">
 
-                    <strong>
-                        <%= project.title %>
+                    <strong><a href="/project/<%= project.project_id %>">
+                            <%= project.title %>
+                        </a>
                     </strong>
 
                     <p>

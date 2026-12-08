@@ -2,7 +2,7 @@ import db from './db.js'
 
 const getAllCategories = async () => {
     const query = `
-    SELECT category_name
+    SELECT category_name, category_id
     FROM public.categories;
     `;
 
@@ -11,4 +11,61 @@ const getAllCategories = async () => {
     return result.rows;
 }
 
-export { getAllCategories };
+// retrieves on specific category by its ID
+const getCategoryById = async (categoryId) => {
+    const query = `
+    SELECT
+        category_id,
+        category_name
+    FROM public.categories
+    WHERE category_id = $1;
+    `;
+
+    const queryParams = [categoryId]; // supplies actual ID
+    const result = await db.query(query, queryParams);
+
+    return result.rows[0]; // don't want array of categories, just one category
+};
+
+// array of categories for specific project
+const getCategoriesByProjectId = async (projectId) => {
+    const query = `
+    SELECT
+        c.category_name,
+        c.category_id
+    FROM public.categories c
+    JOIN public.project_categories pc
+        ON c.category_id = pc.category_id
+    WHERE pc.project_id = $1;
+    `;
+
+    const queryParams = [projectId]; // supplies actual ID
+    const result = await db.query(query, queryParams);
+
+    return result.rows;
+};
+
+// array of projects for specific category
+const getProjectsByCategoryId = async (categoryId) => {
+    const query = `
+    SELECT
+        p.project_id,
+        p.title
+    FROM public.projects p
+    JOIN public.project_categories pc
+        ON p.project_id = pc.project_id
+    WHERE pc.category_id = $1;
+    `;
+
+    const queryParams = [categoryId]; // supplies actual ID
+    const result = await db.query(query, queryParams);
+
+    return result.rows;
+};
+
+export {
+    getAllCategories,
+    getCategoryById,
+    getCategoriesByProjectId,
+    getProjectsByCategoryId
+};
