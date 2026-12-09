@@ -8,7 +8,9 @@ import {
     showProjectDetails,
     processNewProjectForm,
     showNewProjectForm,
-    projectValidation
+    projectValidation,
+    showEditProjectForm,
+    processEditProjectForm
 } from './controllers/projects.js';
 
 import {
@@ -41,7 +43,7 @@ router.get('/project/:id', showProjectDetails);
 router.get('/category/:id', showCategoryDetailsPage); // show category and projects that belong to that category
 router.get('/new-organization', showNewOrganizationForm);
 router.get('/assign-categories/:projectId', showAssignCategoriesForm);
-
+router.get('/edit-project/:id', showEditProjectForm);
 // Route to display the edit organization form
 router.get('/edit-organization/:id', showEditOrganizationForm);
 router.get('/new-project', showNewProjectForm);
@@ -50,6 +52,7 @@ router.post('/new-organization', organizationValidation, processNewOrganizationF
 router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
 router.post('/new-project', projectValidation, processNewProjectForm);
 router.post('/assign-categories/:projectId', processAssignCategoriesForm);
+router.post('/edit-project/:id', projectValidation, processEditProjectForm);
 
 router.get('/test-error', testErrorPage);
 
