@@ -13,6 +13,11 @@ const __dirname = path.dirname(__filename);
 // create express application object
 const app = express();
 
+// Allow Express to receive and process common POST data
+// these parse request body and set up useable variables
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json()); 
+
 /** configure express middleware */
 // serve static files from public directory = where to find static files
 app.use(express.static(path.join(__dirname, 'public')));

@@ -7,7 +7,7 @@ import {
     showProjectsPage,
     showProjectDetails
 } from './controllers/projects.js';
- 
+
 import {
     showCategoriesPage,
     showCategoryDetailsPage
@@ -15,9 +15,11 @@ import {
 
 import {
     showOrganizationsPage,
-    showOrganizationDetailsPage
+    showOrganizationDetailsPage,
+    showNewOrganizationForm,
+    processNewOrganizationForm
 } from './controllers/organizations.js';
- 
+
 import { testErrorPage } from './controllers/errors.js';
 
 const router = express.Router();
@@ -29,6 +31,9 @@ router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/project/:id', showProjectDetails);
 router.get('/category/:id', showCategoryDetailsPage); // show category and projects that belong to that category
+router.get('/new-organization', showNewOrganizationForm);
+
+router.post('/new-organization', processNewOrganizationForm);
 
 router.get('/test-error', testErrorPage);
 

@@ -2,9 +2,6 @@ import { getProjectDetails, getUpcomingProjects } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 
 const showProjectsPage = async (req, res) => {
-    // old code
-    // const projects = await getAllProjects();
-    // const title = 'Service Projects';
 
     // new code to get number of upcoming projects
     const NUMBER_OF_UPCOMING_PROJECTS = 5; // You can change this number as needed
