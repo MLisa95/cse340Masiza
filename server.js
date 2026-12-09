@@ -3,9 +3,12 @@ import { fileURLToPath } from 'url';
 import path from 'path';
 import { testConnection } from './src/models/db.js';
 import router from './src/routes.js';
+import session from 'express-session';
+import flash from './src/middleware/flash.js';
 
 const nodeEnv = process.env.NODE_ENV?.toLowerCase() || 'development';
 const PORT = process.env.PORT || 3000;
+const SESSION_SECRET = process.env.SESSION_SECRET;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,10 +16,22 @@ const __dirname = path.dirname(__filename);
 // create express application object
 const app = express();
 
+
 // Allow Express to receive and process common POST data
 // these parse request body and set up useable variables
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json()); 
+app.use(express.json());
+
+// Set up session management
+app.use(session({
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+    cookie: { maxAge: 60 * 60 * 1000 } // Session expires after 1 hour of inactivity
+}));
+
+// Use the flash middleware
+app.use(flash);
 
 /** configure express middleware */
 // serve static files from public directory = where to find static files

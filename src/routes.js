@@ -5,19 +5,27 @@ import { showHomePage } from './controllers/index.js';
 
 import {
     showProjectsPage,
-    showProjectDetails
+    showProjectDetails,
+    processNewProjectForm,
+    showNewProjectForm,
+    projectValidation
 } from './controllers/projects.js';
 
 import {
     showCategoriesPage,
-    showCategoryDetailsPage
+    showCategoryDetailsPage,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm
 } from './controllers/categories.js';
 
 import {
     showOrganizationsPage,
     showOrganizationDetailsPage,
     showNewOrganizationForm,
-    processNewOrganizationForm
+    processNewOrganizationForm,
+    organizationValidation,
+    showEditOrganizationForm,
+    processEditOrganizationForm
 } from './controllers/organizations.js';
 
 import { testErrorPage } from './controllers/errors.js';
@@ -32,8 +40,16 @@ router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/project/:id', showProjectDetails);
 router.get('/category/:id', showCategoryDetailsPage); // show category and projects that belong to that category
 router.get('/new-organization', showNewOrganizationForm);
+router.get('/assign-categories/:projectId', showAssignCategoriesForm);
 
-router.post('/new-organization', processNewOrganizationForm);
+// Route to display the edit organization form
+router.get('/edit-organization/:id', showEditOrganizationForm);
+router.get('/new-project', showNewProjectForm);
+
+router.post('/new-organization', organizationValidation, processNewOrganizationForm);
+router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
+router.post('/new-project', projectValidation, processNewProjectForm);
+router.post('/assign-categories/:projectId', processAssignCategoriesForm);
 
 router.get('/test-error', testErrorPage);
 
